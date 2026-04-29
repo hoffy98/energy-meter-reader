@@ -6,8 +6,10 @@
         "${workspaceFolder}/app/src/**",
 
         // Libs
-        "${workspaceFolder}/libs/zephyr/include/**"
+        "${workspaceFolder}/libs/zephyr/include/**",
+        "${workspaceFolder}/libs/kite/inc/**"
       ],
+      "dotConfig": "${workspaceFolder}/build/zephyr/.config",
       "compileCommands": "${workspaceFolder}/build/compile_commands.json"
     }
   ],

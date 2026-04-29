@@ -8,6 +8,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 
+#include "kite/hello.h"
+
 #include <zephyr/logging/log.h>
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
@@ -41,6 +43,7 @@ int main(void)
         }
         led_state = !led_state;
         LOG_DBG("LED state: %s", led_state ? "ON" : "OFF");
+        hello();
         k_msleep(SLEEP_TIME_MS);
     }
     return 0;
