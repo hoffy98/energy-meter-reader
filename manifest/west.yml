@@ -10,11 +10,10 @@ manifest:
       import:
         path-prefix: libs
         name-allowlist:
-          - cmsis
-          - cmsis-dsp
           - cmsis_6
-          - percepio
-          - picolibc
-          - mcuboot
           - segger
+          - mcuboot
+          - mbedtls
           - hal_xtensa
+          - hal_stm32
+          - hal_espressif
