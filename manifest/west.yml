@@ -2,6 +2,8 @@ manifest:
   remotes:
     - name: zephyrproject
       url-base: https://github.com/zephyrproject-rtos
+    - name: hoffy98
+      url-base: https://github.com/hoffy98
   projects:
     - name: zephyr
       repo-path: zephyr
@@ -17,3 +19,9 @@ manifest:
           - hal_xtensa
           - hal_stm32
           - hal_espressif
+    - name: kite
+      remote: hoffy98
+      repo-path: kite
+      revision: main
+      description: Kite is a collection of libraries and tools for embedded zephyr development.
+      path: libs/kite
