@@ -4,8 +4,17 @@
   "system.openocdPath": "C:/Git/_tools/openocd-0.12.0-7",
   "system.zephyrSdkPath": "C:/Git/_zephyr/zephyr-sdk-0.17.4",
 
+  "doxdocgen.generic.useGitUserName": true,
+  "doxdocgen.generic.authorTag": "@author {author}",
+  "doxdocgen.file.fileOrder": [
+    "file",
+    "author",
+    "brief",
+    "date",
+  ],
+
   "editor.tabSize": 4,
-  "editor.renderWhitespace": "selection",
+  "editor.renderWhitespace": "all",
 
   "VsCodeTaskButtons.tasks": [
     {
