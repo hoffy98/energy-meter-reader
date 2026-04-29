@@ -5,5 +5,33 @@
   "system.zephyrSdkPath": "C:/Git/_zephyr/zephyr-sdk-0.17.4",
 
   "editor.tabSize": 4,
-  "editor.renderWhitespace": "selection"
+  "editor.renderWhitespace": "selection",
+
+  "VsCodeTaskButtons.tasks": [
+    {
+      "label": "🧼 Clear",
+      "task": "Clear Build",
+      "color": "warning"
+    },
+    {
+      "label": "🚀 Flash",
+      "task": "Flash",
+      "color": "default"
+    },
+    {
+      "label": "⚙️ Build",
+      "task": "Build",
+      "color": "default"
+    },
+    {
+      "label": "🔄 Build Pristine",
+      "task": "Build Pristine",
+      "color": "default"
+    },
+    {
+      "label": "📡 Monitor Serial",
+      "task": "Monitor Serial",
+      "color": "default"
+    }
+  ]
 }
