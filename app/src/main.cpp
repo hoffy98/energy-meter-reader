@@ -5,12 +5,11 @@
  * @date 2026-04-29
  */
 #include <stdio.h>
-#include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
-
-#include "kite/hello.h"
-
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+
+#include "kite/ByteStream.h"
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
 #define SLEEP_TIME_MS 1000
@@ -43,7 +42,7 @@ int main(void)
         }
         led_state = !led_state;
         LOG_DBG("LED state: %s", led_state ? "ON" : "OFF");
-        hello();
+        Kite::ByteStream bs;
         k_msleep(SLEEP_TIME_MS);
     }
     return 0;
