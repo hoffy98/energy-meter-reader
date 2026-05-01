@@ -1,0 +1,10 @@
+{
+    "Section Comment": {
+        "scope": "c,cpp",
+        "prefix": "section",
+        "body": [
+            "/* === ${1:Section} === */"
+        ],
+        "description": "Section divider comment"
+    }
+}

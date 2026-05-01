@@ -20,21 +20,14 @@ int main(void)
 {
     int rc;
 
-    struct net_if* net_iface = net_if_get_default();
-    if (net_iface == nullptr)
-    {
-        LOG_ERR("Failed to get default network interface");
-        return -ENODEV;
-    }
-
-    rc = Networking::WiFi::Init(net_iface);
+    rc = Networking::WiFi::Init();
     if (rc != 0)
     {
         LOG_ERR("Failed to initialize Wi-Fi: %d", rc);
         return rc;
     }
 
-    rc = Networking::Manager::Init(net_iface);
+    rc = Networking::Manager::Init();
     if (rc != 0)
     {
         LOG_ERR("Failed to initialize networking manager: %d", rc);

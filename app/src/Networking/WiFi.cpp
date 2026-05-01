@@ -6,6 +6,7 @@
  */
 #include "WiFi.h"
 
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/net/net_event.h>
 #include <zephyr/net/net_mgmt.h>
@@ -18,11 +19,27 @@ LOG_MODULE_REGISTER(networking_wifi, CONFIG_NETWORKING_LOG_LEVEL);
 namespace Networking::WiFi
 {
 
+/* === Static Variables === */
 static struct net_if* wifi_iface              = nullptr;
 static struct net_mgmt_event_callback wifi_cb = { 0 };
 struct wifi_connect_req_params wifi_params    = { 0 };
 static bool wifi_connected                    = false;
 
+/* === Work Items === */
+static struct k_work_delayable reconnect_work;
+
+static void reconnect_work_handler(struct k_work* work)
+{
+    ARG_UNUSED(work);
+    if (wifi_connected)
+    {
+        return;
+    }
+    LOG_INF("Triggering Wi-Fi reconnect...");
+    net_mgmt(NET_REQUEST_WIFI_CONNECT, wifi_iface, &wifi_params, sizeof(wifi_params));
+}
+
+/* === Static Functions === */
 static void log_wifi_iface_status(void)
 {
     struct wifi_iface_status status = { 0 };
@@ -49,7 +66,7 @@ static void log_wifi_iface_status(void)
     LOG_INF("  TX rate    : %.1f Mbps", (double)status.current_phy_tx_rate);
 }
 
-static void trigger_wifi_reconnect()
+static void trigger_wifi_reconnect(uint32_t delay_ms = 0)
 {
     if (wifi_connected)
     {
@@ -57,8 +74,7 @@ static void trigger_wifi_reconnect()
         return;
     }
 
-    LOG_INF("Triggering Wi-Fi reconnect...");
-    net_mgmt(NET_REQUEST_WIFI_CONNECT, wifi_iface, &wifi_params, sizeof(wifi_params));
+    k_work_reschedule(&reconnect_work, K_MSEC(delay_ms));
 }
 
 static void wifi_mgmt_event_handler(struct net_mgmt_event_callback* cb,
@@ -82,18 +98,21 @@ static void wifi_mgmt_event_handler(struct net_mgmt_event_callback* cb,
             break;
         case WIFI_STATUS_CONN_FAIL:
             LOG_ERR("Wi-Fi connection failed: generic failure");
+            trigger_wifi_reconnect(100);
             break;
         case WIFI_STATUS_CONN_WRONG_PASSWORD:
             LOG_ERR("Wi-Fi connection failed: wrong password");
             break;
         case WIFI_STATUS_CONN_TIMEOUT:
             LOG_ERR("Wi-Fi connection failed: timeout");
+            trigger_wifi_reconnect(100);
             break;
         case WIFI_STATUS_CONN_AP_NOT_FOUND:
             LOG_ERR("Wi-Fi connection failed: AP not found");
             break;
         default:
             LOG_ERR("Wi-Fi connection failed: unknown status %d", conn_status);
+            trigger_wifi_reconnect(100);
         }
         break;
     }
@@ -101,7 +120,7 @@ static void wifi_mgmt_event_handler(struct net_mgmt_event_callback* cb,
     case NET_EVENT_WIFI_DISCONNECT_RESULT:
     {
         wifi_connected = false;
-        trigger_wifi_reconnect();
+        trigger_wifi_reconnect(100);
 
         const struct wifi_status* disconn_status = (const struct wifi_status*)cb->info;
         enum wifi_disconn_reason reason = disconn_status->disconn_reason;
@@ -134,6 +153,7 @@ static void wifi_mgmt_event_handler(struct net_mgmt_event_callback* cb,
     }
 }
 
+/* === Public Functions === */
 int Init(struct net_if* iface)
 {
     static bool initialized = false;
@@ -145,11 +165,25 @@ int Init(struct net_if* iface)
 
     if (iface == nullptr)
     {
+        iface = net_if_get_default();
+    }
+
+    if (iface == nullptr)
+    {
         LOG_ERR("Wi-Fi iface is null");
         return -EINVAL;
     }
 
     wifi_iface = iface;
+
+    k_work_init_delayable(&reconnect_work, reconnect_work_handler);
+
+    int rc = net_if_up(wifi_iface);
+    if (rc != 0 && rc != -EALREADY)
+    {
+        LOG_ERR("Failed to bring up Wi-Fi interface: %d", rc);
+        return rc;
+    }
 
     net_mgmt_init_event_callback(&wifi_cb, wifi_mgmt_event_handler,
                                  NET_EVENT_WIFI_CONNECT_RESULT | NET_EVENT_WIFI_DISCONNECT_RESULT);

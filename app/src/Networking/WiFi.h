@@ -10,6 +10,6 @@
 namespace Networking::WiFi
 {
 
-int Init(struct net_if* iface);
+int Init(struct net_if* iface = nullptr);
 
 }

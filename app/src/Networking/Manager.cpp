@@ -19,9 +19,11 @@ LOG_MODULE_REGISTER(networking_manager, CONFIG_NETWORKING_LOG_LEVEL);
 namespace Networking::Manager
 {
 
+/* === Static Variables === */
 static struct net_if* net_iface = nullptr;
 static struct net_mgmt_event_callback mgmt_cb;
 
+/* === Static Functions === */
 static void net_mgmt_event_handler(struct net_mgmt_event_callback* cb,
                                    uint64_t mgmt_event,
                                    struct net_if* iface)
@@ -65,10 +67,9 @@ static void net_mgmt_event_handler(struct net_mgmt_event_callback* cb,
 
 static int setup_static_ip()
 {
-    int rc;
     struct in_addr addr;
-	struct in_addr netmask;
-	struct in_addr gateway;
+    struct in_addr netmask;
+    struct in_addr gateway;
 
     if (net_addr_pton(AF_INET, CONFIG_NETWORKING_STATIC_IPV4_ADDRESS, &addr) != 0)
     {
@@ -89,7 +90,7 @@ static int setup_static_ip()
     }
 
     net_if_ipv4_addr_add(net_iface, &addr, NET_ADDR_MANUAL, 0);
-    net_if_ipv4_set_netmask(net_iface, &netmask);
+    net_if_ipv4_set_netmask_by_addr(net_iface, &addr, &netmask);
     net_if_ipv4_set_gw(net_iface, &gateway);
 
     LOG_INF("Static IP configuration applied:");
@@ -100,6 +101,7 @@ static int setup_static_ip()
     return 0;
 }
 
+/* === Public Functions === */
 int Init(struct net_if* iface)
 {
     static bool initialized = false;
@@ -111,11 +113,23 @@ int Init(struct net_if* iface)
 
     if (iface == nullptr)
     {
+        iface = net_if_get_default();
+    }
+
+    if (iface == nullptr)
+    {
         LOG_ERR("Network iface is null");
         return -EINVAL;
     }
 
     net_iface = iface;
+
+    int rc = net_if_up(net_iface);
+    if (rc != 0 && rc != -EALREADY)
+    {
+        LOG_ERR("Failed to bring up network interface: %d", rc);
+        return rc;
+    }
 
     net_mgmt_init_event_callback(&mgmt_cb, net_mgmt_event_handler,
                                  NET_EVENT_IPV4_ADDR_ADD | NET_EVENT_IPV4_DHCP_BOUND);
