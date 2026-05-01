@@ -2,6 +2,10 @@ menu "Zephyr"
 source "Kconfig.zephyr"
 endmenu
 
+# Logging
 module = APP
 module-str = APP
 source "subsys/logging/Kconfig.template.log_config"
+
+# Addional application Kconfig options
+rsource "src/Networking/Kconfig"

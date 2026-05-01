@@ -1,0 +1,48 @@
+# Logging
+module = NETWORKING
+module-str = Networking
+module-help = Enable debug messages for networking diagnostics
+source "subsys/logging/Kconfig.template.log_config"
+
+config NETWORKING_WIFI_SSID
+    string "Wi-Fi SSID"
+    default "WIFI_SSID"
+    help
+      Set the Wi-Fi SSID to connect to.
+
+config NETWORKING_WIFI_PASSWORD
+    string "Wi-Fi Password"
+    default "WIFI_PASSWORD"
+    help
+      Set the Wi-Fi password to connect to.
+
+config NETWORKING_DHCPV4
+    bool "Enable DHCPv4"
+    default y
+    depends on !NETWORKING_STATIC_IP
+    help
+      Enable DHCPv4 to obtain an IP address automatically.
+
+config NETWORKING_STATIC_IP
+    bool "Enable Static IP Configuration"
+    default n
+    help
+      Enable static IP configuration instead of DHCP.
+
+config NETWORKING_STATIC_IPV4_ADDRESS
+    string "Static IPv4 Address"
+    default "192.168.1.100"
+    help
+      Set the static IPv4 address to use if static IP configuration is enabled.
+
+config NETWORKING_STATIC_IPV4_NETMASK
+    string "Static IPv4 Netmask"
+    default "255.255.255.0"
+    help
+      Set the static IPv4 netmask to use if static IP configuration is enabled.
+
+config NETWORKING_STATIC_IPV4_GATEWAY
+    string "Static IPv4 Gateway"
+    default "192.168.1.1"
+    help
+      Set the static IPv4 gateway to use if static IP configuration is enabled.
