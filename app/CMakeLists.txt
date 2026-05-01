@@ -13,4 +13,8 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
 project(app LANGUAGES CXX)
 
+target_include_directories(app PRIVATE
+  ./src
+)
+
 add_subdirectory(src)

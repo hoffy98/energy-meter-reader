@@ -1,0 +1,5 @@
+# Logging
+module = HTTP
+module-str = HTTP
+module-help = Enable debug messages for HTTP diagnostics
+source "subsys/logging/Kconfig.template.log_config"

@@ -11,6 +11,7 @@
 
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
+#include "Http/Server.h"
 
 LOG_MODULE_REGISTER(main, CONFIG_APP_LOG_LEVEL);
 
@@ -31,6 +32,13 @@ int main(void)
     if (rc != 0)
     {
         LOG_ERR("Failed to initialize networking manager: %d", rc);
+        return rc;
+    }
+
+    rc = HTTP::Server::Init();
+    if (rc != 0)
+    {
+        LOG_ERR("Failed to initialize HTTP server: %d", rc);
         return rc;
     }
 
