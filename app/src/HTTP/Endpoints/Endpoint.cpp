@@ -28,7 +28,7 @@ static const char* http_method_strings[] = { "DELETE", "GET", "HEAD",
                                              "OPTIONS" };
 
 int Callback(struct http_client_ctx* client,
-             enum http_data_status status,
+             enum http_transaction_status status,
              const struct http_request_ctx* requestContext,
              struct http_response_ctx* responseContext,
              void* userData)
@@ -41,13 +41,21 @@ int Callback(struct http_client_ctx* client,
         return 0;
     }
 
-    if (status == HTTP_SERVER_DATA_ABORTED)
+    if (status == HTTP_SERVER_TRANSACTION_ABORTED)
     {
         req.body.Clear();
         return 0;
     }
 
-    if (status == HTTP_SERVER_DATA_MORE || status == HTTP_SERVER_DATA_FINAL)
+    if (status == HTTP_SERVER_TRANSACTION_COMPLETE)
+    {
+        req.body.Clear();
+        res.body.Clear();
+        res.headers.clear();
+        return 0;
+    }
+
+    if (status == HTTP_SERVER_REQUEST_DATA_MORE || status == HTTP_SERVER_REQUEST_DATA_FINAL)
     {
         if (requestContext->data_len > 0)
         {
@@ -62,13 +70,13 @@ int Callback(struct http_client_ctx* client,
             }
         }
 
-        if (status == HTTP_SERVER_DATA_MORE)
+        if (status == HTTP_SERVER_REQUEST_DATA_MORE)
         {
             return 0;
         }
     }
 
-    // HTTP_SERVER_DATA_FINAL: populate req and dispatch to handler
+    // HTTP_SERVER_REQUEST_DATA_FINAL: populate req and dispatch to handler
     req.method = client->method;
     req.uri.assign(reinterpret_cast<const char*>(client->url_buffer));
 

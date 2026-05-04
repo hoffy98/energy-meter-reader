@@ -10,7 +10,7 @@
       "stopAtEntry": true,
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
-      "miDebuggerPath": "${config:system.zephyrSdkPath}/xtensa-espressif_esp32s3_zephyr-elf/bin/xtensa-espressif_esp32s3_zephyr-elf-gdb.exe",
+      "miDebuggerPath": "${config:system.zephyrSdkPath}/gnu/xtensa-espressif_esp32s3_zephyr-elf/bin/xtensa-espressif_esp32s3_zephyr-elf-gdb.exe",
       "miDebuggerServerAddress": "localhost:3333",
       "setupCommands": [
         {

@@ -2,7 +2,7 @@
   "cmake.sourceDirectory": "C:/Git/zephyr-base/app",
 
   "system.openocdPath": "C:/Git/_tools/openocd-0.12.0-7",
-  "system.zephyrSdkPath": "C:/Git/_zephyr/zephyr-sdk-0.17.4",
+  "system.zephyrSdkPath": "C:/Git/_zephyr/zephyr-sdk-1.0.1",
 
   "C_Cpp.clang_format_style": "file",
 

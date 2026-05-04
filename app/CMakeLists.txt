@@ -17,4 +17,9 @@ target_include_directories(app PRIVATE
   ./src
 )
 
+# Zephyr 4.4 introduced implicit void* -> typed pointer conversions in some
+# inline functions (e.g. net_eth_get_hw_config in ethernet.h) that are valid C
+# but rejected by C++ without -fpermissive. Remove once fixed upstream.
+target_compile_options(app PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fpermissive>)
+
 add_subdirectory(src)

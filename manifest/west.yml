@@ -8,7 +8,7 @@ manifest:
     - name: zephyr
       repo-path: zephyr
       remote: zephyrproject
-      revision: v4.3.0
+      revision: v4.4.0
       import:
         path-prefix: libs
         name-allowlist:
@@ -16,6 +16,7 @@ manifest:
           - segger
           - mcuboot
           - mbedtls
+          - tf-psa-crypto
           - hal_xtensa
           - hal_stm32
           - hal_espressif
