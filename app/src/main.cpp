@@ -11,7 +11,7 @@
 
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
-#include "Http/Server.h"
+#include <Kite/HTTP/Server.h>
 
 LOG_MODULE_REGISTER(main, CONFIG_APP_LOG_LEVEL);
 
@@ -51,7 +51,7 @@ int main(void)
         return rc;
     }
 
-    rc = HTTP::Server::Init();
+    rc = Kite::HTTP::Server::Init();
     if (rc != 0)
     {
         LOG_ERR("Failed to initialize HTTP server: %d", rc);

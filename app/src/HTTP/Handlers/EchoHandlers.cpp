@@ -6,7 +6,7 @@
  */
 #include "EchoHandlers.h"
 
-void echo_handler(const HTTP::Request& request, HTTP::Response& response)
+void echo_handler(const Kite::HTTP::Request& request, Kite::HTTP::Response& response)
 {
     response.body = request.body;
     response.status = HTTP_200_OK;

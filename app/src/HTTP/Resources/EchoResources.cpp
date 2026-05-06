@@ -4,7 +4,7 @@
  * @brief
  * @date 2026-05-01
  */
-#include "Resource.h"
-#include "HTTP/Endpoints/Handlers/EchoHandlers.h"
+#include <Kite/HTTP/Server/Resource.h>
+#include "HTTP/Handlers/EchoHandlers.h"
 
-ADD_HTTP_RESOURCE(echo, POST, "/echo", "text/plain", echo_handler);
+KITE_HTTP_RESOURCE_DEFINE(echo, POST, "/echo", "text/plain", echo_handler);
