@@ -4,59 +4,31 @@
  * @brief
  * @date 2026-04-29
  */
+#include <Kite/HTTP/Server.h>
 #include <stdio.h>
-#include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/net/mqtt.h>
 
+#include "Devices.h"
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
-#include <Kite/HTTP/Server.h>
+#include "Utils.h"
 
 LOG_MODULE_REGISTER(main, CONFIG_APP_LOG_LEVEL);
 
 #define SLEEP_TIME_MS 5000
 
-#define LED0_NODE DT_ALIAS(led0)
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
-
 int main(void)
 {
-    int rc;
+    CHECK_RETURN(0, "Starting application");
 
-    if (!gpio_is_ready_dt(&led))
-    {
-        LOG_ERR("GPIO device is not ready");
-        return 0;
-    }
+    CHECK_RETURN(gpio_is_ready_dt(&led), "GPIO device is not ready");
+    CHECK_RETURN(gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE), "Failed to configure GPIO pin");
 
-    rc = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
-    if (rc < 0)
-    {
-        LOG_ERR("Failed to configure GPIO pin: %d", rc);
-        return 0;
-    }
-
-    rc = Networking::WiFi::Init();
-    if (rc != 0)
-    {
-        LOG_ERR("Failed to initialize Wi-Fi: %d", rc);
-        return rc;
-    }
-
-    rc = Networking::Manager::Init();
-    if (rc != 0)
-    {
-        LOG_ERR("Failed to initialize networking manager: %d", rc);
-        return rc;
-    }
-
-    rc = Kite::HTTP::Server::Init();
-    if (rc != 0)
-    {
-        LOG_ERR("Failed to initialize HTTP server: %d", rc);
-        return rc;
-    }
+    CHECK_RETURN(Networking::WiFi::Init(), "Failed to initialize Wi-Fi");
+    CHECK_RETURN(Networking::Manager::Init(), "Failed to initialize networking manager");
+    CHECK_RETURN(Kite::HTTP::Server::Init(), "Failed to initialize HTTP server");
 
     while (true)
     {
