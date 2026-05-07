@@ -114,6 +114,45 @@
         "panel": "shared",
         "echo": true
       }
+    },
+    {
+      "label": "Tools Up",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "options": {
+        "cwd": "${workspaceFolder}/tools"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Tools Down",
+      "type": "shell",
+      "command": "docker compose down",
+      "options": {
+        "cwd": "${workspaceFolder}/tools"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Tools Pull",
+      "type": "shell",
+      "command": "docker compose pull",
+      "options": {
+        "cwd": "${workspaceFolder}/tools"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
     }
   ]
 }

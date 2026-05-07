@@ -43,6 +43,21 @@
       "label": "📡 Monitor Serial",
       "task": "Monitor Serial",
       "color": "default"
+    },
+    {
+      "label": "🐋 Tools Up",
+      "task": "Tools Up",
+      "color": "default"
+    },
+    {
+      "label": "⬇️ Tools Down",
+      "task": "Tools Down",
+      "color": "default"
+    },
+    {
+      "label": "🔄 Tools Pull",
+      "task": "Tools Pull",
+      "color": "default"
     }
   ]
 }
