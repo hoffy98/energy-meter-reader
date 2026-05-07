@@ -1,0 +1,5 @@
+# Logging
+module = MQTT_CLIENT
+module-str = MQTT_CLIENT
+module-help = Enable debug messages for MQTT_CLIENT diagnostics
+source "subsys/logging/Kconfig.template.log_config"

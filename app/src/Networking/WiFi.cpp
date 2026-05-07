@@ -111,7 +111,7 @@ static void wifi_mgmt_event_handler(struct net_mgmt_event_callback* cb,
             LOG_ERR("Wi-Fi connection failed: AP not found");
             break;
         default:
-            LOG_ERR("Wi-Fi connection failed: unknown status %d", conn_status);
+            // LOG_ERR("Wi-Fi connection failed: unknown status %d", conn_status);
             trigger_wifi_reconnect(100);
         }
         break;
