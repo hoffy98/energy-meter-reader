@@ -15,12 +15,22 @@
 #include "MQTT/Client.h"
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
+#include "Serial/UartAsync.h"
 #include "Utils.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
 #define SLEEP_TIME_MS 5000
 
+Serial::UartAsync uart(uart_device);
+
+void UartRxCallback(const Kite::ByteStream& data)
+{
+    if (MQTT::Client::IsConnected())
+    {
+        MQTT::Client::Publish("uart/rx", data);
+    }
+}
 
 int main(void)
 {
@@ -57,15 +67,19 @@ int main(void)
     rc = MQTT::Client::Init();
     CHECK_RETURN(rc, "Failed to initialize MQTT client");
 
+    uart.SetConfig({ .baudrate  = 9600,
+                     .parity    = UART_CFG_PARITY_NONE,
+                     .stop_bits = UART_CFG_STOP_BITS_1,
+                     .data_bits = UART_CFG_DATA_BITS_8,
+                     .flow_ctrl = UART_CFG_FLOW_CTRL_NONE });
+    uart.StartRx();
+    uart.SetRxCallback(UartRxCallback);
+
     while (true)
     {
         gpio_pin_toggle_dt(&led);
         k_msleep(SLEEP_TIME_MS);
-
-        if (MQTT::Client::IsConnected())
-        {
-            MQTT::Client::Publish("test/topic", "Hello from Zephyr MQTT client!");
-        }
+        MQTT::Client::Publish("heartbeats", "alive");
     }
 
     return 0;
