@@ -60,7 +60,7 @@ PointerAlignment: Left
 
 # AccessModifierOffset (int)
 # The extra indent or outdent of access modifiers, e.g. public:.
-AccessModifierOffset: 0
+AccessModifierOffset: -4
 
 # AlignAfterOpenBracket (BracketAlignmentStyle)
 # If true, horizontally aligns arguments after an open bracket.
@@ -194,7 +194,7 @@ BreakBeforeTernaryOperators: false
 
 # BreakConstructorInitializersBeforeComma (bool)
 # Always break constructor initializers before commas and align the commas with the colon.
-BreakConstructorInitializersBeforeComma: false
+BreakConstructorInitializersBeforeComma: true
 
 # BreakStringLiterals (bool)
 # Allow breaking string literals when formatting.
@@ -211,11 +211,11 @@ CommentPragmas: ''
 
 # ConstructorInitializerAllOnOneLineOrOnePerLine (bool)
 # If the constructor initializers don’t fit on a line, put each initializer on its own line.
-ConstructorInitializerAllOnOneLineOrOnePerLine: false
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
 
 # ConstructorInitializerIndentWidth (unsigned)
 # The number of characters to use for indentation of constructor initializer lists.
-ConstructorInitializerIndentWidth: 0
+ConstructorInitializerIndentWidth: 4
 
 # ContinuationIndentWidth (unsigned)
 # Indent width for line continuations.

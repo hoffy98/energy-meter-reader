@@ -9,5 +9,3 @@ source "subsys/logging/Kconfig.template.log_config"
 
 # Addional application Kconfig options
 rsource "src/Networking/Kconfig"
-rsource "src/MQTT/Kconfig"
-rsource "src/Serial/Kconfig"

@@ -4,31 +4,32 @@
  * @brief
  * @date 2026-04-29
  */
-#include <Kite/HTTP/Server.h>
 #include <stdio.h>
+#include <string>
+
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-#include <string>
+#include <Kite/HTTP/Server.h>
+#include <Kite/MQTT/Client.h>
+#include <Kite/Serial/UartAsync.h>
 
 #include "Devices.h"
-#include "MQTT/Client.h"
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
-#include "Serial/UartAsync.h"
 #include "Utils.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
 #define SLEEP_TIME_MS 5000
 
-Serial::UartAsync uart(uart_device);
+Kite::Serial::UartAsync uart(uart_device);
 
 void UartRxCallback(const Kite::ByteStream& data)
 {
-    if (MQTT::Client::IsConnected())
+    if (Kite::MQTT::Client::IsConnected())
     {
-        MQTT::Client::Publish("uart/rx", data);
+        Kite::MQTT::Client::Publish("uart/rx", data);
     }
 }
 
@@ -58,13 +59,13 @@ int main(void)
     rc = Kite::HTTP::Server::Init();
     CHECK_RETURN(rc, "Failed to initialize HTTP server");
 
-    rc = MQTT::Client::SetBroker("192.168.178.53", 1883);
+    rc = Kite::MQTT::Client::SetBroker("192.168.178.53", 1883);
     CHECK_RETURN(rc, "Failed to set MQTT broker");
 
-    rc = MQTT::Client::SetClientId("ZephyrMQTTClient");
+    rc = Kite::MQTT::Client::SetClientId("ZephyrMQTTClient");
     CHECK_RETURN(rc, "Failed to set MQTT client ID");
 
-    rc = MQTT::Client::Init();
+    rc = Kite::MQTT::Client::Init();
     CHECK_RETURN(rc, "Failed to initialize MQTT client");
 
     uart.SetConfig({ .baudrate  = 9600,
@@ -79,7 +80,7 @@ int main(void)
     {
         gpio_pin_toggle_dt(&led);
         k_msleep(SLEEP_TIME_MS);
-        MQTT::Client::Publish("heartbeats", "alive");
+        Kite::MQTT::Client::Publish("heartbeats", "alive");
     }
 
     return 0;
