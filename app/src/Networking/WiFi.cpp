@@ -10,7 +10,6 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/net/net_event.h>
 #include <zephyr/net/net_mgmt.h>
-#include <zephyr/net/wifi_mgmt.h>
 
 #include <cerrno>
 
@@ -207,6 +206,21 @@ int Init(struct net_if* iface)
     net_mgmt(NET_REQUEST_WIFI_CONNECT, wifi_iface, &wifi_params, sizeof(wifi_params));
 
     initialized = true;
+    return 0;
+}
+
+int GetStatus(struct wifi_iface_status* status)
+{
+    if (status == nullptr)
+    {
+        return -EINVAL;
+    }
+    int rc = net_mgmt(NET_REQUEST_WIFI_IFACE_STATUS, wifi_iface, status, sizeof(*status));
+    if (rc != 0)
+    {
+        LOG_ERR("Failed to get Wi-Fi iface status: %d", rc);
+        return rc;
+    }
     return 0;
 }
 

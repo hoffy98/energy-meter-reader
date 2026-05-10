@@ -17,6 +17,7 @@
 #include "Devices.h"
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
+#include "MQTT/Topics.h"
 #include "Utils.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
@@ -29,7 +30,7 @@ void UartRxCallback(const Kite::ByteStream& data)
 {
     if (Kite::MQTT::Client::IsConnected())
     {
-        Kite::MQTT::Client::Publish("uart/rx", data);
+        Kite::MQTT::Client::Publish(TOPIC_DEVICE_UART_RX, data);
     }
 }
 
@@ -78,9 +79,17 @@ int main(void)
 
     while (true)
     {
-        gpio_pin_toggle_dt(&led);
         k_msleep(SLEEP_TIME_MS);
-        Kite::MQTT::Client::Publish("heartbeats", "alive");
+        gpio_pin_toggle_dt(&led);
+        
+        struct wifi_iface_status status;
+        rc = Networking::WiFi::GetStatus(&status);
+        if (rc != 0)
+            continue;
+
+        char wifiRssiStr[16];
+        snprintf(wifiRssiStr, sizeof(wifiRssiStr), "%d dBm", status.rssi);
+        Kite::MQTT::Client::Publish(TOPIC_DEVICE_STATUS_WIFI, wifiRssiStr);
     }
 
     return 0;
