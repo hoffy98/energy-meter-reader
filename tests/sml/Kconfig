@@ -3,3 +3,4 @@ source "Kconfig.zephyr"
 endmenu
 
 rsource "../../app/src/Metering/SML/Kconfig.SML"
+rsource "../../libs/kite/Kconfig"

@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Tests (Twister)",
+      "label": "Build and Run Tests (Twister)",
       "type": "shell",
       "options": {
         "shell": {
@@ -12,6 +12,42 @@
         "cwd": "${workspaceFolder:root}/tests"
       },
       "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west twister --inline-logs -T ${input:testFolder} --platform ${input:platform} --clobber-output",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Build Tests (Twister)",
+      "type": "shell",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "cwd": "${workspaceFolder:root}/tests"
+      },
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west twister --inline-logs -T ${input:testFolder} --platform ${input:platform} --build-only --clobber-output",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Run Tests (Twister)",
+      "type": "shell",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "cwd": "${workspaceFolder:root}/tests"
+      },
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west twister --inline-logs -T ${input:testFolder} --platform ${input:platform}  --test-only",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -40,7 +76,7 @@
     {
       "label": "Run Tests & Update IntelliSense",
       "dependsOrder": "sequence",
-      "dependsOn": ["Run Tests (Twister)", "Update IntelliSense"],
+      "dependsOn": ["Build and Run Tests (Twister)", "Update IntelliSense"],
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",

@@ -93,5 +93,6 @@
         "color": "default",
       },
     ],
+    "cortex-debug.variableUseNaturalFormat": false,
   },
 }

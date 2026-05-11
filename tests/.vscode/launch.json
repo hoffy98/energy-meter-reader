@@ -5,7 +5,7 @@
       "name": "Twister: QEMU Cortex-M3",
       "type": "cortex-debug",
       "request": "launch",
-      "cwd": "${workspaceFolder}/tests",
+      "cwd": "${workspaceFolder:root}/tests",
       "executable": "twister-out/${input:testPlatform}/zephyr_gnu/${input:testPath}/zephyr/zephyr.elf",
       "servertype": "qemu",
       "cpu": "cortex-m3",

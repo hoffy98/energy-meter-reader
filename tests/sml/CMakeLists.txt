@@ -12,18 +12,18 @@ target_include_directories(app PRIVATE
 
 target_sources(app PRIVATE
     src/main.cpp
-    # ${SML_DIR}/Codec.cpp
-    # ${SML_DIR}/Transport.cpp
-    # ${SML_DIR}/Message.cpp
-    # ${SML_DIR}/Parser.cpp
-    # ${SML_DIR}/Serializer.cpp
-    # ${SML_DIR}/Types/Status.cpp
-    # ${SML_DIR}/Types/Time.cpp
-    # ${SML_DIR}/Types/ListEntry.cpp
-    # ${SML_DIR}/Types/Value.cpp
-    # ${SML_DIR}/Messages/PublicOpenReq.cpp
-    # ${SML_DIR}/Messages/PublicOpenRes.cpp
-    # ${SML_DIR}/Messages/PublicClose.cpp
-    # ${SML_DIR}/Messages/GetListReq.cpp
-    # ${SML_DIR}/Messages/GetListRes.cpp
+    ${SML_DIR}/Codec.cpp
+    ${SML_DIR}/Transport.cpp
+    ${SML_DIR}/Message.cpp
+    ${SML_DIR}/Parser.cpp
+    ${SML_DIR}/Serializer.cpp
+    ${SML_DIR}/Types/Status.cpp
+    ${SML_DIR}/Types/Time.cpp
+    ${SML_DIR}/Types/ListEntry.cpp
+    ${SML_DIR}/Types/Value.cpp
+    ${SML_DIR}/Messages/PublicOpenReq.cpp
+    ${SML_DIR}/Messages/PublicOpenRes.cpp
+    ${SML_DIR}/Messages/PublicClose.cpp
+    ${SML_DIR}/Messages/GetListReq.cpp
+    ${SML_DIR}/Messages/GetListRes.cpp
 )

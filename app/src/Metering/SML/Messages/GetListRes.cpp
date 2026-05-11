@@ -36,7 +36,6 @@ int GetListRes::Deserialize(Kite::ByteStream& bs, EntryCallback onEntry, void* c
     }
 
     bool absent = false;
-    size_t dLen;
 
     // clientId (OPTIONAL)
     rc = Codec::ReadAbsent(bs, absent);
