@@ -7,9 +7,9 @@
 #include "Message.h"
 
 #include <zephyr/logging/log.h>
-#include <zephyr/sys/crc.h>
 
 #include "Codec.h"
+#include "Crc.h"
 
 LOG_MODULE_REGISTER(sml_message, CONFIG_SML_LOG_LEVEL);
 
@@ -19,15 +19,6 @@ namespace Sml
 // ---------------------------------------------------------------------------
 // Internal helpers
 // ---------------------------------------------------------------------------
-
-/**
- * SML per-message CRC16: CCITT polynomial 0x1021, initial value 0xFFFF,
- * no input/output reflection (CRC-16/CCITT-FALSE, DIN EN 62056-46).
- */
-static uint16_t ComputeMessageCrc(const uint8_t* data, size_t len)
-{
-    return crc16_itu_t(0xFFFF, data, len);
-}
 
 // ---------------------------------------------------------------------------
 // Serialize
@@ -101,7 +92,7 @@ int Message::Serialize(Kite::ByteStream& bs) const
 
     // Compute CRC16 over all bytes from startPos to end of messageBody.
     size_t endPos = bs.GetWritePos();
-    uint16_t computed = ComputeMessageCrc(bs.GetData() + startPos, endPos - startPos);
+    uint16_t computed = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
 
     // Write crc16 as TL-encoded Unsigned16.
     rc = Codec::WriteUnsigned16(bs, computed);
@@ -238,7 +229,7 @@ int Message::Deserialize(Kite::ByteStream& bs)
 
     // CRC covers everything from startPos through the last byte of messageBody.
     size_t endPos = bs.GetReadPos();
-    uint16_t expectedCrc = ComputeMessageCrc(bs.GetData() + startPos, endPos - startPos);
+    uint16_t expectedCrc = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
 
     // Read and verify crc16 (TL-encoded Unsigned16).
     {

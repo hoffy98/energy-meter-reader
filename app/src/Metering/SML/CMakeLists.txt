@@ -1,5 +1,6 @@
 target_sources(app PRIVATE
     Codec.cpp
+    Crc.cpp
     Message.cpp
     Parser.cpp
     Serializer.cpp

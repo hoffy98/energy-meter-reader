@@ -7,9 +7,9 @@
 #include "Parser.h"
 
 #include <zephyr/logging/log.h>
-#include <zephyr/sys/crc.h>
 
 #include "Codec.h"
+#include "Crc.h"
 #include "Message.h"
 
 LOG_MODULE_REGISTER(sml_parser, CONFIG_SML_LOG_LEVEL);
@@ -139,8 +139,7 @@ int Parser::ParseOneMessage(Kite::ByteStream& bs, const ParserCallbacks& cbs) co
             return rc;
         }
         size_t endPos = bs.GetReadPos();
-        uint16_t crcExpected =
-            crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+        uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
         uint64_t crcVal;
         size_t dLen;
         rc = Codec::ReadUnsigned(bs, crcVal, dLen);
@@ -169,8 +168,7 @@ int Parser::ParseOneMessage(Kite::ByteStream& bs, const ParserCallbacks& cbs) co
             return rc;
         }
         size_t endPos = bs.GetReadPos();
-        uint16_t crcExpected =
-            crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+        uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
         uint64_t crcVal;
         size_t dLen;
         rc = Codec::ReadUnsigned(bs, crcVal, dLen);
@@ -199,8 +197,7 @@ int Parser::ParseOneMessage(Kite::ByteStream& bs, const ParserCallbacks& cbs) co
             return rc;
         }
         size_t endPos = bs.GetReadPos();
-        uint16_t crcExpected =
-            crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+        uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
         uint64_t crcVal;
         size_t dLen;
         rc = Codec::ReadUnsigned(bs, crcVal, dLen);
@@ -229,8 +226,7 @@ int Parser::ParseOneMessage(Kite::ByteStream& bs, const ParserCallbacks& cbs) co
             return rc;
         }
         size_t endPos = bs.GetReadPos();
-        uint16_t crcExpected =
-            crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+        uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
         uint64_t crcVal;
         size_t dLen;
         rc = Codec::ReadUnsigned(bs, crcVal, dLen);
@@ -259,8 +255,7 @@ int Parser::ParseOneMessage(Kite::ByteStream& bs, const ParserCallbacks& cbs) co
             return rc;
         }
         size_t endPos = bs.GetReadPos();
-        uint16_t crcExpected =
-            crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+        uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
         uint64_t crcVal;
         size_t dLen;
         rc = Codec::ReadUnsigned(bs, crcVal, dLen);
@@ -340,8 +335,8 @@ int Parser::ParseGetListRes(Kite::ByteStream& bs, size_t startPos, const ParserC
     }
 
     // Verify CRC16 over everything from startPos through end of body.
-    size_t endPos = bs.GetReadPos();
-    uint16_t crcExpected = crc16_itu_t(0xFFFF, bs.GetData() + startPos, endPos - startPos);
+    size_t endPos        = bs.GetReadPos();
+    uint16_t crcExpected = Sml::Crc(bs.GetData() + startPos, endPos - startPos);
     uint64_t crcVal;
     size_t dLen;
     rc = Codec::ReadUnsigned(bs, crcVal, dLen);

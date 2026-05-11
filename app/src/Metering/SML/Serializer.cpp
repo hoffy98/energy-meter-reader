@@ -7,9 +7,9 @@
 #include "Serializer.h"
 
 #include <zephyr/logging/log.h>
-#include <zephyr/sys/crc.h>
 
 #include "Codec.h"
+#include "Crc.h"
 
 LOG_MODULE_REGISTER(sml_serializer, CONFIG_SML_LOG_LEVEL);
 
@@ -121,8 +121,7 @@ int Serializer::SerializeGetListRes(Kite::ByteStream& payload,
 
     // CRC16 over all bytes from startPos to end of messageBody.
     size_t endPos = payload.GetWritePos();
-    uint16_t computed =
-        crc16_itu_t(0xFFFF, payload.GetData() + startPos, endPos - startPos);
+    uint16_t computed = Sml::Crc(payload.GetData() + startPos, endPos - startPos);
 
     rc = Codec::WriteUnsigned16(payload, computed);
     if (rc < 0)

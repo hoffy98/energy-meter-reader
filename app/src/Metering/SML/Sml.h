@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Codec.h"
+#include "Crc.h"
 #include "Message.h"
 #include "Messages/GetListReq.h"
 #include "Messages/GetListRes.h"
