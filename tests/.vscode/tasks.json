@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Tests (Twister)",
+      "type": "shell",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "cwd": "${workspaceFolder:root}/tests"
+      },
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west twister --inline-logs -T ${input:testFolder} --platform ${input:platform} --clobber-output",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Update IntelliSense",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder:root}",
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        }
+      },
+      "command": "$f = Get-ChildItem -Path '${workspaceFolder}/twister-out' -Recurse -Filter 'compile_commands.json' | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($f) { $j = Get-Content '${workspaceFolder}/.vscode/c_cpp_properties.json' | ConvertFrom-Json; $j.configurations[0].compileCommands = $f.FullName; $j.configurations[0].dotConfig = (Join-Path $f.DirectoryName 'zephyr\\.config'); $j | ConvertTo-Json -Depth 10 | Set-Content '${workspaceFolder}/.vscode/c_cpp_properties.json'; Write-Host \"Updated IntelliSense: $($f.FullName)\" } else { Write-Warning 'No compile_commands.json found in twister-out' }",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    },
+    {
+      "label": "Run Tests & Update IntelliSense",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Run Tests (Twister)", "Update IntelliSense"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "echo": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testFolder",
+      "type": "promptString",
+      "description": "Test folder (relative to ./tests)"
+    },
+    {
+      "id": "platform",
+      "type": "promptString",
+      "description": "Target platform",
+      "default": "qemu_cortex_m3"
+    }
+  ]
+}

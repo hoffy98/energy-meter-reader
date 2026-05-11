@@ -6,9 +6,12 @@
       "type": "shell",
       "command": "${config:system.openocdPath}/bin/openocd",
       "args": [
-        "-f", "board/esp32s3-builtin.cfg",
-        "-c", "init",
-        "-c", "reset halt"
+        "-f",
+        "board/esp32s3-builtin.cfg",
+        "-c",
+        "init",
+        "-c",
+        "reset halt"
       ],
       "problemMatcher": [
         {
@@ -24,6 +27,9 @@
         }
       ],
       "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder:root}"
+      },
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
@@ -36,10 +42,14 @@
       "command": "powershell",
       "args": [
         "-NoProfile",
-        "-ExecutionPolicy", "Bypass",
+        "-ExecutionPolicy",
+        "Bypass",
         "-Command",
-        "if (Test-Path '${workspaceFolder}/build') { Get-ChildItem -Force '${workspaceFolder}/build' | Remove-Item -Recurse -Force }"
+        "if (Test-Path '${workspaceFolder:root}/build') { Get-ChildItem -Force '${workspaceFolder:root}/build' | Remove-Item -Recurse -Force }"
       ],
+      "options": {
+        "cwd": "${workspaceFolder:root}"
+      },
       "presentation": {
         "reveal": "always",
         "panel": "shared",
@@ -50,12 +60,13 @@
       "label": "Build",
       "type": "shell",
       "options": {
+        "cwd": "${workspaceFolder:root}",
         "shell": {
           "executable": "powershell.exe",
           "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
         }
       },
-      "command": ". ${workspaceFolder}/.venv/Scripts/Activate.ps1; west build app",
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west build app",
       "group": {
         "kind": "build",
         "isDefault": true
@@ -70,12 +81,13 @@
       "label": "Build Pristine",
       "type": "shell",
       "options": {
+        "cwd": "${workspaceFolder:root}",
         "shell": {
           "executable": "powershell.exe",
           "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
         }
       },
-      "command": ". ${workspaceFolder}/.venv/Scripts/Activate.ps1; west build app --pristine",
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west build app --pristine",
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -87,12 +99,13 @@
       "label": "Flash",
       "type": "shell",
       "options": {
+        "cwd": "${workspaceFolder:root}",
         "shell": {
           "executable": "powershell.exe",
           "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
         }
       },
-      "command": ". ${workspaceFolder}/.venv/Scripts/Activate.ps1; west flash",
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west flash",
       "presentation": {
         "reveal": "always",
         "panel": "shared",
@@ -103,12 +116,13 @@
       "label": "Monitor Serial",
       "type": "shell",
       "options": {
+        "cwd": "${workspaceFolder:root}",
         "shell": {
           "executable": "powershell.exe",
           "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
         }
       },
-      "command": ". ${workspaceFolder}/.venv/Scripts/Activate.ps1; west espressif monitor",
+      "command": ". ${workspaceFolder:root}/.venv/Scripts/Activate.ps1; west espressif monitor",
       "presentation": {
         "reveal": "always",
         "panel": "shared",
@@ -120,7 +134,7 @@
       "type": "shell",
       "command": "docker compose up -d",
       "options": {
-        "cwd": "${workspaceFolder}/tools"
+        "cwd": "${workspaceFolder:root}/tools"
       },
       "presentation": {
         "reveal": "always",
@@ -133,7 +147,7 @@
       "type": "shell",
       "command": "docker compose down",
       "options": {
-        "cwd": "${workspaceFolder}/tools"
+        "cwd": "${workspaceFolder:root}/tools"
       },
       "presentation": {
         "reveal": "always",
@@ -146,7 +160,7 @@
       "type": "shell",
       "command": "docker compose pull",
       "options": {
-        "cwd": "${workspaceFolder}/tools"
+        "cwd": "${workspaceFolder:root}/tools"
       },
       "presentation": {
         "reveal": "always",

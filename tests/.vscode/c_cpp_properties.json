@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "Zephyr-Tests",
+      "dotConfig": "C:\\Git\\zephyr-base\\tests\\twister-out\\qemu_cortex_m3_ti_lm3s6965\\zephyr_gnu\\tests\\sml\\unit.sml\\zephyr\\.config",
+      "compileCommands": "C:\\Git\\zephyr-base\\tests\\twister-out\\qemu_cortex_m3_ti_lm3s6965\\zephyr_gnu\\tests\\sml\\unit.sml\\compile_commands.json",
+      "mergeConfigurations": true
+    }
+  ],
+  "version": 4
+}

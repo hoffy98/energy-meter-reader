@@ -1,0 +1,18 @@
+{
+  "configurations": [
+    {
+      "name": "Zephyr",
+      "includePath": [
+        "${workspaceFolder:root}/app/src/**",
+
+        // Libs
+        "${workspaceFolder:root}/libs/zephyr/include/**",
+        "${workspaceFolder:root}/libs/kite/inc/**"
+      ],
+      "dotConfig": "${workspaceFolder:root}/build/zephyr/.config",
+      "compileCommands": "${workspaceFolder:root}/build/compile_commands.json",
+      "mergeConfigurations": true
+    }
+  ],
+  "version": 4
+}

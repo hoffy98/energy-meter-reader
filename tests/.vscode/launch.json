@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Twister: QEMU Cortex-M3",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/tests",
+      "executable": "twister-out/${input:testPlatform}/zephyr_gnu/${input:testPath}/zephyr/zephyr.elf",
+      "servertype": "qemu",
+      "cpu": "cortex-m3",
+      "machine": "lm3s6965evb",
+      "armToolchainPath": "${config:system.zephyrSdkPath}/gnu/arm-zephyr-eabi/bin",
+      "toolchainPrefix": "arm-zephyr-eabi",
+      "breakAfterReset": false,
+      "showDevDebugOutput": "raw"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testPlatform",
+      "type": "pickString",
+      "description": "Select QEMU platform",
+      "options": ["qemu_cortex_m3_ti_lm3s6965"],
+      "default": "qemu_cortex_m3_ti_lm3s6965"
+    },
+    {
+      "id": "testPath",
+      "type": "pickString",
+      "description": "Select test path",
+      "options": ["tests/sml/unit.sml"],
+      "default": "tests/sml/unit.sml"
+    }
+  ]
+}
