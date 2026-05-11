@@ -13,6 +13,7 @@ target_include_directories(app PRIVATE
 target_sources(app PRIVATE
     src/main.cpp
     ${SML_DIR}/Codec.cpp
+    ${SML_DIR}/Crc.cpp
     ${SML_DIR}/Transport.cpp
     ${SML_DIR}/Message.cpp
     ${SML_DIR}/Parser.cpp

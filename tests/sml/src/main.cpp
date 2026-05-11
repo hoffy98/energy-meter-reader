@@ -4,6 +4,7 @@
  * @brief
  * @date 2026-05-10
  */
+#include <zephyr/sys/crc.h>
 #include <zephyr/ztest.h>
 
 #include "Metering/SML/Sml.h"
@@ -49,4 +50,49 @@ ZTEST(sml_tests, test_parsing)
 
     int rc = transport.Decode(in, payload);
     zassert_equal(rc, 0, "Failed to decode SML frame: %d", rc);
+
+    struct TestCtx
+    {
+        bool onPublicOpenResCalled  = false;
+        bool onGetListResCalled     = false;
+        bool onPublicCloseResCalled = false;
+        int onListEntryCount        = 0;
+    } testCtx;
+
+    Sml::ParserCallbacks cbs = {};
+
+    cbs.onPublicOpenRes = [](const Sml::PublicOpenRes& msg, void* ctx) -> int
+    {
+        static_cast<TestCtx*>(ctx)->onPublicOpenResCalled = true;
+        return 0;
+    };
+
+    cbs.onGetListRes = [](const Sml::GetListRes& msg, void* ctx) -> int
+    {
+        static_cast<TestCtx*>(ctx)->onGetListResCalled = true;
+        return 0;
+    };
+
+    cbs.onListEntry = [](const Sml::ListEntry& entry, void* ctx) -> int
+    {
+        // No-op; just verify that the callback is invoked for each entry.
+        static_cast<TestCtx*>(ctx)->onListEntryCount++;
+        return 0;
+    };
+
+    cbs.onPublicCloseRes = [](const Sml::PublicCloseRes& msg, void* ctx) -> int
+    {
+        static_cast<TestCtx*>(ctx)->onPublicCloseResCalled = true;
+        return 0;
+    };
+
+    cbs.ctx = &testCtx;
+
+    Sml::Parser parser;
+    rc = parser.Parse(payload, cbs);
+    zassert_equal(rc, 0, "Failed to parse SML payload: %d", rc);
+    zassert_true(testCtx.onPublicOpenResCalled, "Expected onPublicOpenRes callback was not called");
+    zassert_true(testCtx.onGetListResCalled, "Expected onGetListRes callback was not called");
+    zassert_true(testCtx.onPublicCloseResCalled, "Expected onPublicCloseRes callback was not called");
+    zassert_equal(testCtx.onListEntryCount, 8, "Unexpected number of onListEntry callbacks");
 }
