@@ -130,25 +130,30 @@ int Value::Deserialize(Kite::ByteStream& bs)
         {
             return rc;
         }
-        switch (dLen)
+        // Leading sign bytes may be omitted (SML spec §x): map to the
+        // smallest canonical type whose width >= dLen.
+        if (dLen == 1)
         {
-        case 1:
             type = ValueType::Int8;
             i8   = static_cast<int8_t>(v);
-            break;
-        case 2:
+        }
+        else if (dLen == 2)
+        {
             type = ValueType::Int16;
             i16  = static_cast<int16_t>(v);
-            break;
-        case 4:
+        }
+        else if (dLen <= 4)
+        {
             type = ValueType::Int32;
             i32  = static_cast<int32_t>(v);
-            break;
-        case 8:
+        }
+        else if (dLen <= 8)
+        {
             type = ValueType::Int64;
             i64  = v;
-            break;
-        default:
+        }
+        else
+        {
             LOG_WRN("Value::Deserialize: unexpected Integer dLen %u", static_cast<unsigned>(dLen));
             return -EINVAL;
         }
@@ -164,25 +169,30 @@ int Value::Deserialize(Kite::ByteStream& bs)
         {
             return rc;
         }
-        switch (dLen)
+        // Leading zero bytes may be omitted (SML spec §x): map to the
+        // smallest canonical type whose width >= dLen.
+        if (dLen == 1)
         {
-        case 1:
             type = ValueType::Uint8;
             u8   = static_cast<uint8_t>(v);
-            break;
-        case 2:
+        }
+        else if (dLen == 2)
+        {
             type = ValueType::Uint16;
             u16  = static_cast<uint16_t>(v);
-            break;
-        case 4:
+        }
+        else if (dLen <= 4)
+        {
             type = ValueType::Uint32;
             u32  = static_cast<uint32_t>(v);
-            break;
-        case 8:
+        }
+        else if (dLen <= 8)
+        {
             type = ValueType::Uint64;
             u64  = v;
-            break;
-        default:
+        }
+        else
+        {
             LOG_WRN("Value::Deserialize: unexpected Unsigned dLen %u", static_cast<unsigned>(dLen));
             return -EINVAL;
         }
