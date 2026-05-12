@@ -1,0 +1,5 @@
+# Logging
+module = MQTT_PUBLISHER
+module-str = Mqtt Publisher
+module-help = Enable debug messages for MQTT Publisher diagnostics
+source "subsys/logging/Kconfig.template.log_config"

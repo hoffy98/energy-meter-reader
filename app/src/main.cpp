@@ -18,6 +18,8 @@
 #include "Networking/Manager.h"
 #include "Networking/WiFi.h"
 #include "MQTT/Topics.h"
+#include "MQTT/Publisher.h"
+#include "MQTT/ProcessSml.h"
 #include "Utils.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
@@ -28,10 +30,9 @@ Kite::Serial::UartAsync uart(uart_device);
 
 void UartRxCallback(const Kite::ByteStream& data)
 {
-    if (Kite::MQTT::Client::IsConnected())
-    {
-        Kite::MQTT::Client::Publish(TOPIC_DEVICE_UART_RX, data);
-    }
+    LOG_DBG("Received UART data (%u bytes)", static_cast<unsigned>(data.GetWritePos()));
+    MQTT::Publisher::Feed(TOPIC_DEVICE_UART_RX, data);
+    MQTT::Publisher::Feed(TOPIC_DEVICE_SML, data, MQTT::ProcessSmlData);
 }
 
 int main(void)
@@ -69,6 +70,9 @@ int main(void)
     rc = Kite::MQTT::Client::Init();
     CHECK_RETURN(rc, "Failed to initialize MQTT client");
 
+    rc = MQTT::Publisher::Init();
+    CHECK_RETURN(rc, "Failed to initialize MQTT publisher");
+
     uart.SetConfig({ .baudrate  = 9600,
                      .parity    = UART_CFG_PARITY_NONE,
                      .stop_bits = UART_CFG_STOP_BITS_1,
@@ -89,7 +93,7 @@ int main(void)
 
         char wifiRssiStr[16];
         snprintf(wifiRssiStr, sizeof(wifiRssiStr), "%d dBm", status.rssi);
-        Kite::MQTT::Client::Publish(TOPIC_DEVICE_STATUS_WIFI, wifiRssiStr);
+        MQTT::Publisher::Feed(TOPIC_DEVICE_STATUS_WIFI, wifiRssiStr);
     }
 
     return 0;
