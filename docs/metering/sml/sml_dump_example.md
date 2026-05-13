@@ -1,69 +1,96 @@
-1b 1b 1b 1b <esc_sequence>
+1b 1b 1b 1b 01 01 01 01 76 05 02 98 b2 86 62 00
+62 00 72 63 01 01 76 01 07 ff ff ff ff ff ff 05
+00 dd 90 d8 0b 0a 01 45 46 52 25 03 e0 28 5e 72
+62 01 64 dd c0 50 01 63 a4 65 00 76 05 02 98 b2
+87 62 00 62 00 72 63 07 01 77 07 ff ff ff ff ff
+ff 0b 0a 01 45 46 52 25 03 e0 28 5e 07 01 00 62
+0a ff ff 72 62 01 64 dd c0 50 78 77 07 01 00 60
+32 01 01 01 01 01 01 04 45 46 52 01 77 07 01 00
+60 01 00 ff 01 01 01 01 0b 0a 01 45 46 52 25 03
+e0 28 5e 01 77 07 01 00 01 08 00 ff 64 1c 29 04
+72 62 01 64 dd c0 50 62 1e 52 ff 64 ab 4b 2c 01
+77 07 01 00 02 08 00 ff 01 72 62 01 64 dd c0 50
+62 1e 52 ff 64 01 5a 0d 01 77 07 01 00 00 02 00
+00 01 01 01 01 06 30 31 2e 30 33 01 77 07 01 00
+60 5a 02 01 01 01 01 01 05 46 35 34 42 01 77 07
+01 00 61 61 00 00 01 01 01 01 03 00 00 01 77 07
+01 00 60 32 01 04 01 01 01 01 09 50 31 2e 30 31
+2e 30 32 01 01 01 63 e3 ee 00 76 05 02 98 b2 88
+62 00 62 00 72 63 02 01 71 01 63 77 e8 00 00 00
+1b 1b 1b 1b 1a 02 b2 6c
 
-01 01 01 01 <start>
 
-76 <SML_Message>
-  05 0e 6e b5 ad <transactionId|Octet String>
-  62 00 <groupNo|Unsigned8>
-  62 00 <abortOnError|Unsigned8>
-  72 <messageBody|SML_MessageBody|list_of_2>
-    63 01 01 <messageType|SML_PublicOpen.Res>
-    76 <list_of_6>
-      01 <codepage> optional - absent
-      07 ff ff ff ff ff ff <clientId>
-      05 04 cf 91 e5 <reqFileId>
-      0b 0a 01 45 46 52 23 03 e0 73 31 <serverId>
-      72 62 01 65 04 d0 9e ad <refTime|SML_Time|secIndex|Unsigned32>
-      01 <smlVersion>
-  63 e7 85 <crc|Unsigned16>
-  00 <EndOfSmlMsg>
+# DECODED
 
-76 <SML_Message>
-  05 0e 6e b5 ae <transactionId|Octet String>
-  62 00 <groupNo|Unsigned8>
-  62 00 <abortOnError|Unsigned8>
-  72 <messageBody|SML_MessageBody|list_of_2>
-    63 07 01 <messageType|SML_GetList.Res>
-    77 <list_of_7>
-      07 ff ff ff ff ff ff <clientId|Octet String>
-      0b 0a 01 45 46 52 23 03 e0 73 31 <serverId|Octet String>
-      07 01 00 62 0a ff ff <listName|Octet String>
-      72 62 01 65 04 d0 9e ad <actSensorTime|SML_Time|secIndex|Unsigned32>
-      78 <valList|SML_List>
-        77 <valListEntry|SML_ListEntry>
-          07 01 00 60 32 01 01 <objName|Octet String>
-          01 <status|SML_Status> optional - absent
-          01 <valTime|SML_Time> optional - absent
-          01 <unit|SML_Unit> optional - absent
-          01 <scaler|Integer8> optional - absent
-          04 45 46 52 <value|Octet String>
-          01 <valueSignature|SML_Signature> optional - absent  
-        77 <valListEntry|SML_ListEntry>
-          07 01 00 60 01 00 ff <objName|Octet String>
-          01 <status|SML_Status> optional - absent
-          01 <valTime|SML_Time> optional - absent
-          01 <unit|SML_Unit> optional - absent
-          01 <scaler|Integer8> optional - absent
-          0b 0a 01 45 46 52 23 03 e0 73 31 <value|Octet String>
-          01 <valueSignature|SML_Signature> optional - absent  
-        77 <valListEntry|SML_ListEntry>
-          07 01 00 01 08 00 ff <objName|Octet String>
-          64 1c 39 04 <status>
-          72 62 01 65 04 d0 9e ad <valTime|SML_Time>
-          62 1e <unit|SML_Unit|Unsigned8>
-          52 ff <scalar|Integer8>
-          65 02 29 69 da <value|Unsigned32>
-          01 <valueSignature|SML_Signature> optional - absent  
+1b 1b 1b 1b 
+
+01 01 01 01 
+
+76 
+  05 02 98 b2 86 
+  62 00
+  62 00 
+  72 
+    63 01 01 
+    76 
+      01 
+      07 ff ff ff ff ff ff 
+      05 00 dd 90 d8 
+      0b 0a 01 45 46 52 25 03 e0 28 5e 
+      72
+        62 01 64 dd c0 50 
+  01 
+  63 a4 65 
+  00 
+  
+76 
+  05 02 98 b2 87 
+  62 00 
+  62 00 
+  72 
+    63 07 01 
+    77 
+      07 ff ff ff ff ff ff 
+      0b 0a 01 45 46 52 25 03 e0 28 5e 
+      07 01 00 62 0a ff ff 
+      72 
+        62 01 64 dd c0 50 
+      78 
         77 
-          07 01 00 02 08 00 ff 
+          07 01 00 60 32 01 01 <96.50.1>
           01 
-          72 62 01 65 04 d0 9e ad 
+          01 
+          01 
+          01 
+          04 45 46 52 
+          01 
+        77 
+          07 01 00 60 01 00 ff <96.1.0>
+          01 
+          01 
+          01 
+          01 
+          0b 0a 01 45 46 52 25 03 e0 28 5e 
+          01 
+        77 
+          07 01 00 01 08 00 ff <1.8.0>
+          64 1c 29 04
+          72 
+            62 01 64 dd c0 50 
           62 1e 
           52 ff 
-          65 04 07 02 52 
-          01 
+          64 ab 4b 2c 
+          01
         77
-          07 01 00 00 02 00 00 
+          07 01 00 02 08 00 ff <2.8.0>
+          01 
+          72 62 01 64 dd c0 50
+          62 1e 
+          52 ff 
+          64 01 5a 0d 
+          01 
+        77 
+          07 01 00 00 02 00 00 <0.2.0>
           01 
           01 
           01 
@@ -71,7 +98,7 @@
           06 30 31 2e 30 33 
           01 
         77 
-          07 01 00 60 5a 02 01 
+          07 01 00 60 5a 02 01 <96.90.1>
           01 
           01 
           01 
@@ -79,37 +106,39 @@
           05 46 35 34 42 
           01 
         77 
-          07 01 00 61 61 00 00 
+          07 01 00 61 61 00 00 <97.97.0>
           01 
           01 
           01 
-          01
+          01 
           03 00 00 
           01 
         77 
-          07 01 00 60 32 01 04 
+          07 01 00 60 32 01 04 <96.32.4>
           01 
           01 
           01 
-          01
+          01 
           09 50 31 2e 30 31 2e 30 32 
           01 
-    01 <listSignature>
-    01 <actGatewayTime>
-  63 21 c5 <crc|Unsigned16>
-  00 <EndOfSmlMsg>
+      01 
+      01 
+  63 e3 ee 
+  00 
+  
+76 
+  05 02 98 b2 88
+  62 00 
+  62 00 
+  72 
+    63 02 01 
+    71 
+    01 
+  63 77 e8 
+  00 
+  
+00 00
 
-76 <SML_Message>
-  05 0e 6e b5 af <transactionId|Octet String>
-  62 00 <groupNo|Unsigned8>
-  62 00 <abortOnError|Unsigned8>
-  72 <messageBody|SML_MessageBody|list_of_2>
-    63 02 01 <messageType|SML_PublicClose.Res>
-    71 <messageBody|SML_MessageBody|list_of_1>
-      01
-  63 34 63 <crc|Unsigned16>
-  00 <EndOfSmlMsg>
+1b 1b 1b 1b 
 
-1b 1b 1b 1b <esc_sequence>
-
-1a 00 3f 6d <end_crc>
+1a 02 b2 6c

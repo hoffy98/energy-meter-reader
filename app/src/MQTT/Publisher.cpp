@@ -13,7 +13,7 @@
 LOG_MODULE_REGISTER(mqtt_publisher, CONFIG_MQTT_PUBLISHER_LOG_LEVEL);
 
 #define MQTT_PUBLISHER_QUEUE_SIZE 3
-#define MQTT_PUBLISHER_MAX_MESSAGE_DATA_LEN 512
+#define MQTT_PUBLISHER_MAX_MESSAGE_DATA_LEN 1024
 
 #define MQTT_PUBLISHER_STACK_SIZE 8192
 #define MQTT_PUBLISHER_PRIORITY 5
@@ -26,7 +26,7 @@ struct Message
     char topic[CONFIG_KITE_MQTT_MAX_TOPIC_LEN];
     uint8_t data[MQTT_PUBLISHER_MAX_MESSAGE_DATA_LEN];
     size_t len;
-    DataProcessingFn processDataFn; // Optional function to process data before publishing
+    DataProcessingFn processDataFn = nullptr;
 };
 
 static struct k_msgq s_messageQueue;

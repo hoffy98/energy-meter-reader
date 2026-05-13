@@ -72,10 +72,12 @@ static int ParseSmlListEntry(const Sml::ListEntry& entry, Kite::ByteStream& json
     {
         // hex needs 2 chars per byte + 1 for null, plus 2 for surrounding quotes
         char hex[sizeof(value_str) - 2];
-        size_t hex_len = bin2hex(entry.value.strData, entry.value.strLen, hex, sizeof(hex));
+        size_t hex_len =
+            bin2hex(entry.value.strData, entry.value.strLen, hex, sizeof(hex));
         if (hex_len > 0)
         {
-            snprintf(value_str, sizeof(value_str), "\"%.*s\"", static_cast<int>(hex_len), hex);
+            snprintf(value_str, sizeof(value_str), "\"%.*s\"",
+                     static_cast<int>(hex_len), hex);
         }
         else
         {
@@ -98,8 +100,13 @@ static int ParseSmlListEntry(const Sml::ListEntry& entry, Kite::ByteStream& json
 
     int scalar = entry.hasScaler ? entry.scaler : 0;
 
-    jsonOut.WriteF(R"({"obis":"%s","description":"%s","value":%s,"unit":"%s","scaler":%d},)",
-                   short_obis_str, obis_description, value_str, unit_str, scalar);
+    int rc = jsonOut.WriteF(R"({"obis":"%s","description":"%s","value":%s,"unit":"%s","scaler":%d},)",
+                            short_obis_str, obis_description, value_str, unit_str, scalar);
+
+    if (rc < 0)
+    {
+        LOG_ERR("Failed to write JSON: %d", rc);
+    }
 
     return 0;
 }
