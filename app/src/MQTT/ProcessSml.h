@@ -13,4 +13,6 @@ namespace MQTT
 
 int ProcessSmlData(const uint8_t* in, size_t inLen, uint8_t* out, size_t* outLen);
 
+int ProcessSmlToDeviceStatus(const uint8_t* in, size_t inLen, uint8_t* out, size_t* outLen);
+
 }

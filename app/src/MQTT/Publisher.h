@@ -6,6 +6,7 @@
  */
 #pragma once
 #include <Kite/ByteStream.h>
+#include <Kite/MQTT/Client.h>
 
 #include <cstddef>
 #include <cstdint>
@@ -17,10 +18,10 @@ using DataProcessingFn = int (*)(const uint8_t* in, size_t inLen, uint8_t* out, 
 
 int Init();
 
-int Feed(const char* topic, const Kite::ByteStream& data, DataProcessingFn processDataFn = nullptr);
+int Feed(const char* topic, const Kite::ByteStream& data, mqtt_qos qos = MQTT_QOS_0_AT_MOST_ONCE, bool retain = false, DataProcessingFn processDataFn = nullptr);
 
-int Feed(const char* topic, const char* str, DataProcessingFn processDataFn = nullptr);
+int Feed(const char* topic, const char* str, mqtt_qos qos = MQTT_QOS_0_AT_MOST_ONCE, bool retain = false, DataProcessingFn processDataFn = nullptr);
 
-int Feed(const char* topic, const uint8_t* data, size_t len, DataProcessingFn processDataFn = nullptr);
+int Feed(const char* topic, const uint8_t* data, size_t len, mqtt_qos qos = MQTT_QOS_0_AT_MOST_ONCE, bool retain = false, DataProcessingFn processDataFn = nullptr);
 
 } // namespace MQTT::Publisher

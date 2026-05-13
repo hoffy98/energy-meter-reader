@@ -6,7 +6,6 @@
  */
 #include "Publisher.h"
 
-#include <Kite/MQTT/Client.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
@@ -24,6 +23,8 @@ namespace MQTT::Publisher
 struct Message
 {
     char topic[CONFIG_KITE_MQTT_MAX_TOPIC_LEN];
+    bool retain  = false;
+    mqtt_qos qos = MQTT_QOS_0_AT_MOST_ONCE;
     uint8_t data[MQTT_PUBLISHER_MAX_MESSAGE_DATA_LEN];
     size_t len;
     DataProcessingFn processDataFn = nullptr;
@@ -68,12 +69,13 @@ static void PublisherThread(void*, void*, void*)
                 continue;
             }
             // Publish processed data
-            Kite::MQTT::Client::Publish(msg.topic, processedData, processedDataLen);
+            Kite::MQTT::Client::Publish(msg.topic, processedData,
+                                        processedDataLen, msg.qos, msg.retain);
         }
         else
         {
             // Publish raw data
-            Kite::MQTT::Client::Publish(msg.topic, msg.data, msg.len);
+            Kite::MQTT::Client::Publish(msg.topic, msg.data, msg.len, msg.qos, msg.retain);
         }
     }
 }
@@ -97,17 +99,17 @@ int Init()
     return 0;
 }
 
-int Feed(const char* topic, const Kite::ByteStream& data, DataProcessingFn processDataFn)
+int Feed(const char* topic, const Kite::ByteStream& data, mqtt_qos qos, bool retain, DataProcessingFn processDataFn)
 {
-    return Feed(topic, data.GetData(), data.GetWritePos(), processDataFn);
+    return Feed(topic, data.GetData(), data.GetWritePos(), qos, retain, processDataFn);
 }
 
-int Feed(const char* topic, const char* str, DataProcessingFn processDataFn)
+int Feed(const char* topic, const char* str, mqtt_qos qos, bool retain, DataProcessingFn processDataFn)
 {
-    return Feed(topic, reinterpret_cast<const uint8_t*>(str), strlen(str), processDataFn);
+    return Feed(topic, reinterpret_cast<const uint8_t*>(str), strlen(str), qos, retain, processDataFn);
 }
 
-int Feed(const char* topic, const uint8_t* data, size_t len, DataProcessingFn processDataFn)
+int Feed(const char* topic, const uint8_t* data, size_t len, mqtt_qos qos, bool retain, DataProcessingFn processDataFn)
 {
     if (!s_initialized)
     {
@@ -125,6 +127,8 @@ int Feed(const char* topic, const uint8_t* data, size_t len, DataProcessingFn pr
     memcpy(msg.data, data, len);
     msg.len           = len;
     msg.processDataFn = processDataFn;
+    msg.qos           = qos;
+    msg.retain        = retain;
 
     int rc = k_msgq_put(&s_messageQueue, &msg, K_NO_WAIT);
     if (rc < 0)

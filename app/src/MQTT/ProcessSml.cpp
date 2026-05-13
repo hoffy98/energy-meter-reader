@@ -12,6 +12,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <math.h>
 
 #include "Metering/Obis.h"
 #include "Metering/SML/Sml.h"
@@ -161,6 +162,120 @@ int ProcessSmlData(const uint8_t* in, size_t inLen, uint8_t* out, size_t* outLen
 
     *outLen = meter_reading_json.GetSize();
 
+    return 0;
+}
+
+static double ParseSmlValueAsDouble(const Sml::Value& value, int8_t scaler)
+{
+    double base_value;
+    switch (value.type)
+    {
+    case Sml::ValueType::Int8:
+        base_value = static_cast<double>(value.i8);
+        break;
+    case Sml::ValueType::Int16:
+        base_value = static_cast<double>(value.i16);
+        break;
+    case Sml::ValueType::Int32:
+        base_value = static_cast<double>(value.i32);
+        break;
+    case Sml::ValueType::Int64:
+        base_value = static_cast<double>(value.i64);
+        break;
+    case Sml::ValueType::Uint8:
+        base_value = static_cast<double>(value.u8);
+        break;
+    case Sml::ValueType::Uint16:
+        base_value = static_cast<double>(value.u16);
+        break;
+    case Sml::ValueType::Uint32:
+        base_value = static_cast<double>(value.u32);
+        break;
+    case Sml::ValueType::Uint64:
+        base_value = static_cast<double>(value.u64);
+        break;
+    default:
+        base_value = 0.0;
+        break;
+    }
+
+    if (scaler != 0)
+    {
+        base_value *= std::pow(10.0, scaler);
+    }
+
+    return base_value;
+}
+
+int ProcessSmlToDeviceStatus(const uint8_t* in, size_t inLen, uint8_t* out, size_t* outLen)
+{
+    int rc;
+
+    Kite::ByteStream sml_transport_frame(const_cast<uint8_t*>(in), inLen, inLen);
+    Kite::ByteStream sml_payload(512);
+    Kite::ByteStream meter_reading_json(out, *outLen);
+
+    Sml::Transport transport;
+
+    rc = transport.Decode(sml_transport_frame, sml_payload);
+    if (rc < 0)
+    {
+        LOG_ERR("Failed to decode SML transport frame: %d", rc);
+        return rc;
+    }
+
+    Sml::ParserCallbacks cbs = {};
+
+    cbs.ctx         = &meter_reading_json;
+    cbs.onListEntry = [](const Sml::ListEntry& entry, void* ctx) -> int
+    {
+        Kite::ByteStream* json = static_cast<Kite::ByteStream*>(ctx);
+        
+        Metering::Obis obis;
+        memcpy(obis.bytes, entry.objName, entry.objNameLen);
+
+        // OBIS 1.8.0 - Total Positive active energy (A+) [Wh]
+        if (obis.code.C == 1 && obis.code.D == 8 && obis.code.E == 0)
+        {
+            int8_t scaler = entry.scaler - 3; // Convert Wh to kWh by adjusting the scaler
+            double value = ParseSmlValueAsDouble(entry.value, scaler);
+            json->WriteF("\"import_energy_kwh\":%.4f,", value);
+        }
+
+        // OBIS 2.8.0 - Total Negative active energy (A-)
+        if (obis.code.C == 2 && obis.code.D == 8 && obis.code.E == 0)
+        {
+            int8_t scaler = entry.scaler - 3; // Convert Wh to kWh by adjusting the scaler
+            double value = ParseSmlValueAsDouble(entry.value, scaler);
+            json->WriteF("\"export_energy_kwh\":%.4f,", value);
+        }
+
+        return 0;
+    };
+
+    meter_reading_json.Write('{'); // Start of JSON object
+
+    Sml::Parser parser;
+    rc = parser.Parse(sml_payload, cbs);
+    if (rc < 0)
+    {
+        LOG_ERR("Failed to parse SML payload: %d", rc);
+        return rc;
+    }
+
+    // Remove trailing comma if present
+    size_t write_pos = meter_reading_json.GetWritePos();
+    uint8_t last_char;
+
+    meter_reading_json.PeekAt(write_pos - 1, last_char);
+    if (last_char == ',')
+    {
+        meter_reading_json.SeekWrite(write_pos - 1);
+    }
+
+    meter_reading_json.Write('}'); // End of JSON object
+    
+    *outLen = meter_reading_json.GetSize();
     return 0;
 }
 
