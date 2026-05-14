@@ -32,6 +32,7 @@ constexpr const char* MQTT_TOPIC_HOME_ASSISTANT_DISCOVERY_IMPORT_PAYLOAD =
     "\"availability_mode\":\"latest\","
     "\"device\":{"
     "\"identifiers\":[\"energy_meter_" METER_ID "\"],"
+    "\"name\":\"IR Meter Reader\","
     "\"model\":\"IR Meter Reader\"}"
     "}";
 
@@ -54,6 +55,7 @@ constexpr const char* MQTT_TOPIC_HOME_ASSISTANT_DISCOVERY_EXPORT_PAYLOAD =
     "\"availability_mode\":\"latest\","
     "\"device\":{"
     "\"identifiers\":[\"energy_meter_" METER_ID "\"],"
+    "\"name\":\"IR Meter Reader\","
     "\"model\":\"IR Meter Reader\"}"
     "}";
 
