@@ -1,6 +1,6 @@
-# Zephyr-Base
+# Energy Meter Reader
 
-## Getting Started
+## Zephyr Getting Started
 
 Make sure Host Tools are setup for Zephyr OS. 
 [Zephyr Getting Started](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
